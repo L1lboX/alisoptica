@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import Benefits from '../components/Benefits.astro';
+import Catalog from '../components/Catalog.astro';
+import EyeExamSection from '../components/EyeExamSection.astro';
+import LocationFooter from '../components/LocationFooter.astro';
+import QuickViewModal from '../components/QuickViewModal.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import '../styles/global.css';
+---
+
+<Layout>
+  <!-- Main Corporate Header -->
+  <Header />
+
+  <!-- Main Body Content -->
+  <main class="flex-1">
+    <!-- Commercial Hero Slider -->
+    <HeroSlider />
+
+    <!-- Optical Benefits Strip -->
+    <Benefits />
+
+    <!-- Core Interactive Catalog -->
+    <Catalog />
+
+    <!-- Visual Exam Booking Form Section -->
+    <EyeExamSection />
+  </main>
+
+  <!-- Location Map & Formal Footer -->
+  <LocationFooter />
+
+  <!-- Modals & Drawers -->
+  <QuickViewModal />
+  <CartDrawer />
+
+  <!-- Floating WhatsApp Quick Button (Solid WhatsApp Green, no diffuse shadow) -->
+  <aside class="fixed bottom-4 sm:bottom-5 right-4 sm:right-5 z-40 flex items-center gap-2 group">
+    <div class="hidden sm:flex items-center bg-white px-3 py-1.5 rounded-full border-2 border-[#1DA851] text-xs font-semibold text-alis-charcoal opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+      <span>Consultas ópticas en Chiclayo</span>
+    </div>
+    <a 
+      href="https://wa.me/51979203137?text=Hola%20Alis%20Opticas%2C%20quisiera%20consultar%20sobre%20sus%20monturas%20y%20lunas%20graduadas%20en%20su%20local%20de%20Elias%20Aguirre%20280%2C%20Chiclayo." 
+      target="_blank" 
+      rel="noopener noreferrer"
+      aria-label="Contactar a Alis Ópticas por WhatsApp"
+      class="w-12 sm:w-13 h-12 sm:h-13 p-3 sm:p-3.5 rounded-full bg-[#1DA851] hover:bg-[#178A42] text-white border-2 border-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200"
+    >
+      <WhatsAppIcon class="w-6 h-6 text-white" />
+    </a>
+  </aside>
+</Layout>

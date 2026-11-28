@@ -1,0 +1,139 @@
+---
+// CartDrawer.astro
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+
+<!-- Slide-Over Backdrop -->
+<div 
+  id="cart-drawer-backdrop" 
+  class="fixed inset-0 bg-alis-charcoal/75 z-50 hidden transition-opacity duration-300 opacity-0"
+  aria-hidden="true"
+></div>
+
+<!-- Slide-Over Panel -->
+<div 
+  id="cart-drawer" 
+  class="fixed inset-y-0 right-0 max-w-full w-full sm:max-w-md bg-white border-l-2 border-alis-dark/20 z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-title"
+>
+  
+  <!-- Header of Drawer -->
+  <div class="px-4 sm:px-5 py-4 border-b border-alis-border bg-alis-surface flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-md bg-white border border-alis-border flex items-center justify-center text-alis-dark">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 id="cart-drawer-title" class="font-bold text-base text-alis-charcoal font-heading leading-tight">
+          Tu Pedido de Monturas
+        </h2>
+        <span class="text-[11px] text-alis-muted">Alis Ópticas • Elías Aguirre 280, Chiclayo</span>
+      </div>
+    </div>
+
+    <!-- Close button -->
+    <button 
+      type="button" 
+      id="cart-drawer-close" 
+      aria-label="Cerrar pedido"
+      class="p-2 rounded-md text-alis-muted hover:text-alis-charcoal hover:bg-white border border-transparent hover:border-alis-border transition-colors"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Cart Items List (Scrollable) -->
+  <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+    <!-- Items rendered dynamically via JavaScript -->
+  </div>
+
+  <!-- Cart Empty State (Hidden when items present) -->
+  <div id="cart-empty-message" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+    <div class="w-16 h-16 rounded-full bg-alis-surface border border-alis-border flex items-center justify-center text-alis-muted/50 mb-3">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+      </svg>
+    </div>
+    <h3 class="font-bold text-sm text-alis-charcoal mb-1">Tu carrito de pedido está vacío</h3>
+    <p class="text-xs text-alis-muted max-w-xs mb-5">
+      Explora nuestras monturas oftálmicas y lentes de sol para agregarlas a tu pedido.
+    </p>
+    <button 
+      type="button" 
+      id="cart-continue-shopping" 
+      class="px-5 py-2.5 rounded-md bg-alis-dark text-white text-xs font-bold hover:bg-alis-darkHover transition-colors"
+    >
+      Explorar Catálogo
+    </button>
+  </div>
+
+  <!-- Footer of Drawer (Subtotal, Checkbox, WhatsApp CTA) -->
+  <div id="cart-footer" class="border-t border-alis-border p-4 sm:p-5 bg-alis-surface space-y-3.5">
+    
+    <!-- Eye Exam Checkbox (Prominent requirement) -->
+    <div class="p-3 bg-white rounded-md border border-alis-teal/40 flex items-start gap-2.5">
+      <input 
+        type="checkbox" 
+        id="cart-exam-checkbox" 
+        class="mt-0.5 w-4 h-4 rounded text-alis-teal border-alis-border focus:ring-alis-teal cursor-pointer accent-alis-teal shrink-0"
+        checked
+      />
+      <label for="cart-exam-checkbox" class="text-xs text-alis-charcoal cursor-pointer leading-snug">
+        <strong class="font-bold text-alis-dark block">Deseo agendar también mi toma de medida de vista en tienda</strong>
+        <span class="text-alis-muted text-[11px] block mt-0.5">Examen computarizado gratuito en Elías Aguirre 280, Chiclayo por la compra de tus lentes.</span>
+      </label>
+    </div>
+
+    <!-- Subtotal -->
+    <div class="space-y-1 pt-1">
+      <div class="flex items-center justify-between text-xs text-alis-muted">
+        <span>Monturas seleccionadas:</span>
+        <span id="cart-total-qty" class="font-medium text-alis-charcoal">0 unidades</span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <span class="text-sm font-bold text-alis-charcoal">Subtotal estimado:</span>
+        <span id="cart-subtotal-price" class="text-xl font-black text-alis-charcoal font-heading">S/ 0.00</span>
+      </div>
+      <p class="text-[10px] text-alis-muted leading-relaxed">
+        * Incluye la montura y el tipo de luna seleccionado. El precio puede variar únicamente en graduaciones especiales altas.
+      </p>
+    </div>
+
+    <!-- WhatsApp Action Button -->
+    <button 
+      type="button" 
+      id="cart-confirm-whatsapp-btn" 
+      class="w-full py-3.5 rounded-md bg-alis-coral hover:bg-alis-coralHover text-white text-xs sm:text-sm font-bold transition-colors duration-200 flex items-center justify-center gap-2 group"
+    >
+      <WhatsAppIcon class="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
+      <span>Confirmar pedido por WhatsApp</span>
+    </button>
+
+    <button 
+      type="button" 
+      id="cart-copy-message-btn" 
+      class="w-full py-2 rounded-md bg-white hover:bg-alis-pastelLight/40 text-alis-dark border border-alis-border text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+    >
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+      </svg>
+      <span id="cart-copy-message-label">Copiar mensaje para WhatsApp</span>
+    </button>
+    
+    <div class="flex items-center justify-center gap-1.5 text-[10px] text-alis-muted">
+      <!-- Shield SVG -->
+      <svg class="w-3.5 h-3.5 text-alis-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+      </svg>
+      <span>Pedido directo con Alis Ópticas Chiclayo</span>
+    </div>
+
+  </div>
+
+</div>

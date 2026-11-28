@@ -1,0 +1,248 @@
+---
+// Catalog.astro - Enfoque limpio para ventas desde TikTok Live
+import { PRODUCTS } from '../data/products';
+---
+
+<section id="catalogo" class="py-10 sm:py-14 bg-alis-surface scroll-mt-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b-2 border-alis-pastelLight gap-3">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-alis-tealLight text-[11px] font-bold text-alis-teal uppercase tracking-wider mb-1.5">Catálogo Seleccionado</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-alis-charcoal font-heading tracking-tight">
+          Modelos Disponibles
+        </h2>
+        <p class="text-xs sm:text-sm text-alis-muted mt-1">
+          Todos los modelos están listos para colocarles lunas con tu graduación. Usa el buscador si vienes por un código del Live.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 self-start md:self-end">
+        <span class="text-xs text-alis-muted font-medium">Mostrando:</span>
+        <span id="catalog-count" class="px-2.5 py-1 rounded-md bg-alis-dark text-white text-xs font-bold">
+          {PRODUCTS.length} modelos
+        </span>
+      </div>
+    </div>
+
+    <!-- Clean Single-Row Filter Bar (Mobile-First) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-7 bg-white border-2 border-alis-pastelLight rounded-lg p-3">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar w-full sm:w-auto">
+        <button 
+          type="button" 
+          class="filter-cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-bold transition-all bg-alis-teal text-white shrink-0"
+          data-cat="todos"
+        >
+          Todos ({PRODUCTS.length})
+        </button>
+
+        <button 
+          type="button" 
+          class="filter-cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-semibold text-alis-charcoal bg-white border border-alis-border hover:border-alis-dark transition-all flex items-center gap-1.5 shrink-0"
+          data-cat="live"
+        >
+          <span class="w-2 h-2 rounded-full bg-alis-coral"></span>
+          Visto en TikTok Live
+        </button>
+        
+        <button 
+          type="button" 
+          class="filter-cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-semibold text-alis-charcoal bg-white border border-alis-border hover:border-alis-dark transition-all shrink-0"
+          data-cat="oftalmicos"
+        >
+          Oftálmicos
+        </button>
+        
+        <button 
+          type="button" 
+          class="filter-cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-semibold text-alis-charcoal bg-white border border-alis-border hover:border-alis-dark transition-all shrink-0"
+          data-cat="sol"
+        >
+          Lentes de Sol
+        </button>
+        
+        <button 
+          type="button" 
+          class="filter-cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-semibold text-alis-charcoal bg-white border border-alis-border hover:border-alis-dark transition-all shrink-0"
+          data-cat="economicos"
+        >
+          Económicos (S/ 65 - S/ 69)
+        </button>
+      </div>
+
+      <button 
+        type="button" 
+        id="clear-filters-btn"
+        class="hidden text-xs text-alis-coral hover:underline font-semibold flex items-center gap-1 shrink-0 ml-auto"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+        <span>Ver todos</span>
+      </button>
+    </div>
+
+    <!-- Products Grid (8 Essential Models, Uniform Studio Shots) -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      {PRODUCTS.map((prod) => (
+        <article 
+          class="product-card gmo-card bg-white border border-alis-border rounded-md overflow-hidden flex flex-col group relative"
+          data-id={prod.id}
+          data-sku={prod.sku}
+          data-name={prod.name.toLowerCase()}
+          data-brand={prod.brand.toLowerCase()}
+          data-category={prod.category}
+          data-economic={prod.isEconomic ? 'true' : 'false'}
+          data-live={prod.featuredInLive ? 'true' : 'false'}
+        >
+          <!-- Uniform Studio Image Container (#F4F7F9) -->
+          <div class="relative w-full aspect-[4/3] bg-alis-surface overflow-hidden border-b border-alis-border/60 flex items-center justify-center">
+            
+            <!-- Top Badges -->
+            <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start">
+              {prod.featuredInLive && (
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-alis-dark text-white">
+                  <span class="w-1.5 h-1.5 rounded-full bg-alis-coral"></span>
+                  Visto en Live
+                </span>
+              )}
+              {prod.stockStatus === 'ultimas' ? (
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-alis-coral text-white">
+                  {prod.stockLabel}
+                </span>
+              ) : (
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-alis-teal text-white">
+                  {prod.stockLabel}
+                </span>
+              )}
+            </div>
+
+            <!-- SKU Badge (Top Right - Easy to spot from TikTok Live) -->
+            <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-white text-alis-dark border border-alis-border">
+              {prod.sku}
+            </span>
+
+            <!-- Crisp Uniform Studio Image -->
+            <img 
+              src={prod.image} 
+              alt={`${prod.brand} ${prod.name}`} 
+              class="product-card-img w-full h-full object-cover transition-all duration-300 ease-out group-hover:scale-105"
+              loading="lazy"
+            />
+
+            <!-- Quick View Button on Hover (Desktop) -->
+            <div class="hidden sm:flex absolute inset-x-0 bottom-2.5 justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 px-3">
+              <button 
+                type="button" 
+                class="quick-view-btn w-full py-2 bg-white hover:bg-alis-surface text-alis-dark text-xs font-bold rounded border border-alis-dark flex items-center justify-center gap-1.5"
+                data-id={prod.id}
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                <span>Ver Medidas y Detalle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <!-- Swatches -->
+              <div class="flex items-center gap-1.5 mb-2.5">
+                {prod.colors.map((color, cIdx) => (
+                  <button 
+                    type="button"
+                    class={`swatch-btn w-4.5 h-4.5 rounded-full border transition-all ${cIdx === 0 ? 'ring-2 ring-alis-dark ring-offset-1 scale-110' : 'border-gray-300 hover:scale-110'}`}
+                    style={`background-color: ${color.hex}`}
+                    title={color.name}
+                    data-color-name={color.name}
+                    data-color-image={color.image || prod.image}
+                    data-product-id={prod.id}
+                    aria-label={`Seleccionar color ${color.name}`}
+                  ></button>
+                ))}
+                <span class="text-[11px] text-alis-muted ml-1 selected-color-label font-medium truncate">
+                  {prod.colors[0].name}
+                </span>
+              </div>
+
+              <!-- Brand & Name -->
+              <span class="text-[11px] font-bold uppercase tracking-wider text-alis-slate block mb-0.5">
+                {prod.brand}
+              </span>
+              <h3 class="font-bold text-sm text-alis-charcoal font-heading leading-tight line-clamp-1">
+                {prod.name}
+              </h3>
+            </div>
+
+            <!-- Price & Actions -->
+            <div class="mt-3.5 pt-3 border-t border-alis-border/60">
+              <div class="flex items-baseline justify-between mb-3">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-lg font-extrabold text-alis-charcoal font-heading">
+                    S/ {prod.price.toFixed(2)}
+                  </span>
+                  {prod.originalPrice && (
+                    <span class="text-xs text-gray-400 line-through">
+                      S/ {prod.originalPrice.toFixed(2)}
+                    </span>
+                  )}
+                </div>
+                <span class="text-[10px] text-alis-teal font-bold bg-alis-tealLight px-1.5 py-0.5 rounded">
+                  Graduable
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 sm:block">
+                <button 
+                  type="button" 
+                  class="quick-view-btn sm:hidden py-2 rounded bg-alis-surface border border-alis-border text-alis-charcoal text-xs font-semibold flex items-center justify-center gap-1"
+                  data-id={prod.id}
+                >
+                  <span>Medidas</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="add-to-cart-btn w-full py-2.5 rounded bg-alis-coral hover:bg-alis-coralHover text-white text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 active:scale-[0.98]"
+                  data-id={prod.id}
+                  data-sku={prod.sku}
+                  data-name={prod.name}
+                  data-brand={prod.brand}
+                  data-price={prod.price}
+                  data-image={prod.image}
+                  data-color={prod.colors[0].name}
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  <span>Pedir</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Empty State -->
+    <div id="catalog-empty-state" class="hidden text-center py-12 px-4 bg-alis-surface rounded-lg border border-alis-border my-6">
+      <h3 class="text-base font-bold text-alis-charcoal mb-1">No se encontraron modelos</h3>
+      <p class="text-xs text-alis-muted max-w-sm mx-auto mb-4">
+        No hay monturas que coincidan con tu búsqueda.
+      </p>
+      <button 
+        type="button" 
+        id="empty-reset-btn"
+        class="px-4 py-2 bg-alis-dark text-white rounded text-xs font-bold hover:bg-alis-darkHover transition-colors"
+      >
+        Ver todos los modelos
+      </button>
+    </div>
+
+  </div>
+</section>

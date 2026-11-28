@@ -1,0 +1,125 @@
+---
+// Header.astro - Limpio, formal y directo
+---
+
+<!-- Top Bar Minimalista -->
+<div class="bg-alis-dark text-white text-[11px] sm:text-xs font-medium py-1.5 px-4">
+  <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+    <span class="truncate">Elías Aguirre 280, Chiclayo • Lun – Sáb: 9:30 am – 7:30 pm</span>
+    <a 
+      href="https://wa.me/51979203137" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="text-white hover:text-alis-pastelLight font-semibold shrink-0 hover:underline transition-colors"
+    >
+      WhatsApp: 979 203 137
+    </a>
+  </div>
+</div>
+
+<!-- Main Sticky Header -->
+<header class="sticky top-0 z-40 bg-white border-b border-alis-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-18">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Alis Ópticas Inicio">
+        <img 
+          src="/logoOptica.jpg" 
+          alt="Alis Ópticas Logo" 
+          class="h-10 sm:h-11 w-auto object-contain rounded-md border border-alis-border" 
+          width="44"
+          height="44"
+        />
+        <div class="flex flex-col leading-none">
+          <div class="flex items-center gap-1">
+            <span class="font-black text-lg sm:text-xl tracking-tight text-alis-dark font-heading">ALIS</span>
+            <span class="font-bold text-lg sm:text-xl tracking-wide text-alis-teal font-heading">ÓPTICAS</span>
+          </div>
+          <span class="text-[9px] tracking-widest text-alis-muted uppercase font-semibold mt-0.5">Chiclayo</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu (Limpio y estándar) -->
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-alis-charcoal">
+        <a href="#catalogo" class="hover:text-alis-dark transition-colors py-2">
+          Catálogo
+        </a>
+        <a href="#medida" class="hover:text-alis-dark transition-colors py-2">
+          Toma de Medida
+        </a>
+        <a href="#ubicacion" class="hover:text-alis-dark transition-colors py-2">
+          Ubícanos
+        </a>
+      </nav>
+
+      <!-- Search & Cart Actions -->
+      <div class="flex items-center gap-2.5">
+        <div class="relative hidden sm:block w-44 md:w-52">
+          <input 
+            type="text" 
+            id="global-search-input"
+            placeholder="Buscar código o modelo..." 
+            class="w-full pl-8 pr-3 py-1.5 text-xs bg-alis-surface border border-alis-border rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-alis-dark"
+          />
+          <svg class="w-3.5 h-3.5 text-alis-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <button 
+          type="button" 
+          id="cart-drawer-trigger"
+          aria-label="Abrir carrito de pedido"
+          class="relative px-3 py-2 rounded-md border border-alis-border hover:border-alis-dark bg-white hover:bg-alis-surface text-alis-charcoal transition-colors flex items-center gap-2"
+        >
+          <svg class="w-4.5 h-4.5 text-alis-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="hidden md:inline text-xs font-semibold">Pedido</span>
+          <span id="header-cart-count" class="min-w-[18px] h-4.5 px-1 rounded-full bg-alis-coral text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button 
+          type="button" 
+          id="mobile-menu-toggle"
+          aria-label="Menú" 
+          aria-expanded="false"
+          class="lg:hidden p-2 rounded-md border border-alis-border text-alis-charcoal hover:bg-alis-surface"
+        >
+          <svg id="hamburger-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="hamburger-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 top-[96px] bg-alis-charcoal/60 z-30 hidden lg:hidden"></div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu-container" class="lg:hidden hidden border-t border-alis-border bg-white px-4 py-4 space-y-3 relative z-40">
+    <div class="relative w-full">
+      <input 
+        type="text" 
+        id="mobile-search-input"
+        placeholder="Buscar código (ej. AL-101) o modelo..." 
+        class="w-full pl-9 pr-3 py-2 text-xs bg-alis-surface border border-alis-border rounded-md focus:outline-none focus:ring-1 focus:ring-alis-dark"
+      />
+      <svg class="w-4 h-4 text-alis-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+    </div>
+
+    <nav class="flex flex-col space-y-1 text-sm font-semibold text-alis-charcoal">
+      <a href="#catalogo" class="mobile-nav-link py-2.5 px-3 rounded-md hover:bg-alis-surface">Catálogo de Monturas</a>
+      <a href="#medida" class="mobile-nav-link py-2.5 px-3 rounded-md hover:bg-alis-surface">Toma de Medida</a>
+      <a href="#ubicacion" class="mobile-nav-link py-2.5 px-3 rounded-md hover:bg-alis-surface">Ubícanos — Elías Aguirre 280</a>
+    </nav>
+  </div>
+</header>

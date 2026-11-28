@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #1A202C;
+    background-color: #FFFFFF;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F7F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #84A5C0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A6B82;
+}
+
+/* Crisp solid borders and transitions (no diffuse shadows) */
+.gmo-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.gmo-card:hover {
+  transform: translateY(-2px);
+  border-color: #1F7A8C;
+}
+
+/* Explicit solid 60-30-10 e-commerce palette utilities */
+@layer utilities {
+  .bg-alis-dark { background-color: #2C4258; }
+  .hover\:bg-alis-darkHover:hover { background-color: #1E3042; }
+  .text-alis-dark { color: #2C4258; }
+  .border-alis-dark { border-color: #2C4258; }
+  .text-alis-charcoal { color: #1A2530; }
+  .text-alis-muted { color: #4A5D70; }
+  .text-alis-slate { color: #4B6B94; }
+  .border-alis-border { border-color: #D5E0EB; }
+
+  .bg-alis-surface { background-color: #F0F4F8; }
+  .bg-alis-pastelLight { background-color: #D5E0EB; }
+  .bg-alis-pastelLight\/40 { background-color: rgba(213, 224, 235, 0.4); }
+  .bg-alis-pastelLight\/35 { background-color: rgba(213, 224, 235, 0.35); }
+  .border-alis-pastelLight { border-color: #D5E0EB; }
+
+  .bg-alis-coral { background-color: #FF6B4A; }
+  .hover\:bg-alis-coralHover:hover { background-color: #E55536; }
+  .text-alis-coral { color: #FF6B4A; }
+  .hover\:text-alis-coral:hover { color: #FF6B4A; }
+  .bg-alis-coralLight { background-color: #FFF0EC; }
+  .border-alis-coral { border-color: #FF6B4A; }
+
+  .bg-alis-teal { background-color: #1F7A8C; }
+  .hover\:bg-alis-tealHover:hover { background-color: #165E6C; }
+  .text-alis-teal { color: #1F7A8C; }
+  .bg-alis-tealLight { background-color: #E3F2F5; }
+  .border-alis-teal { border-color: #1F7A8C; }
+  .border-alis-teal\/40 { border-color: rgba(31, 122, 140, 0.4); }
+  .hover\:border-alis-teal:hover { border-color: #1F7A8C; }
+  .accent-alis-teal { accent-color: #1F7A8C; }
+}

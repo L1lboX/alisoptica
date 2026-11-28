@@ -1,0 +1,217 @@
+---
+// QuickViewModal.astro - Ficha de producto en 2 columnas (desktop) y flujo de 2 pasos (1: Detalle y Medidas, 2: Personalización de Lunas al agregar)
+import { LENS_OPTIONS } from '../data/products';
+---
+
+<div 
+  id="quick-view-modal" 
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 overflow-y-auto"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="qv-modal-title"
+>
+  <div id="quick-view-backdrop" class="fixed inset-0 bg-alis-charcoal/75 transition-opacity"></div>
+
+  <div class="relative bg-white rounded-xl border-2 border-alis-dark/25 max-w-4xl w-full z-10 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+    
+    <button 
+      type="button" 
+      id="quick-view-close" 
+      aria-label="Cerrar"
+      class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white hover:bg-alis-surface text-alis-charcoal border border-alis-border flex items-center justify-center transition-colors"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 overflow-y-auto flex-1">
+      
+      <!-- Columna Izquierda: Imagen completa del producto -->
+      <div class="md:col-span-6 bg-alis-surface p-4 sm:p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-alis-border">
+        <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-white border border-alis-border flex items-center justify-center">
+          <img 
+            id="qv-main-image" 
+            src="" 
+            alt="Detalle de montura Alis Ópticas" 
+            class="w-full h-full object-contain transition-opacity duration-200"
+          />
+          <span id="qv-stock-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-bold"></span>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Paso 1 (Detalle, Color, Medidas) y Paso 2 (Personalización de Lunas) -->
+      <div class="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto">
+        
+        <!-- PASO 1: Ficha limpia (Detalle, Color, Tabla de Medidas y Botón Agregar) -->
+        <div id="qv-step-details" class="flex flex-col justify-between gap-4 h-full">
+          <div class="space-y-3.5">
+            <!-- Marca, SKU, Título y Precio -->
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span id="qv-brand" class="text-[11px] font-bold uppercase tracking-wider text-alis-slate"></span>
+                <span class="text-alis-border">•</span>
+                <span id="qv-sku" class="font-mono text-xs font-bold text-alis-dark bg-alis-surface px-2 py-0.5 rounded border border-alis-border"></span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-alis-teal bg-alis-tealLight px-2 py-0.5 rounded">
+                  Personalizable
+                </span>
+              </div>
+
+              <h2 id="qv-modal-title" class="text-xl sm:text-2xl font-extrabold text-alis-charcoal font-heading leading-tight mt-1"></h2>
+
+              <div class="flex items-baseline gap-2.5 mt-1.5">
+                <span id="qv-price" class="text-2xl font-black text-alis-charcoal font-heading"></span>
+                <span id="qv-original-price" class="text-sm text-alis-muted/70 line-through"></span>
+              </div>
+            </div>
+
+            <!-- Descripción -->
+            <p id="qv-description" class="text-xs sm:text-[13px] text-alis-muted leading-relaxed"></p>
+
+            <!-- Selector de Colores -->
+            <div class="pt-3 border-t border-alis-border">
+              <span class="block text-xs font-bold text-alis-charcoal mb-2">
+                Color seleccionado: <span id="qv-color-name" class="font-semibold text-alis-dark"></span>
+              </span>
+              <div id="qv-swatches-container" class="flex items-center gap-2.5"></div>
+            </div>
+
+            <!-- Tabla de Medidas -->
+            <div class="pt-3 border-t border-alis-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-alis-charcoal">Tabla de Medidas</span>
+                <span class="text-[10px] text-alis-muted">Calibre estándar (mm)</span>
+              </div>
+              <div class="overflow-hidden rounded-md border border-alis-border">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-alis-surface text-[10px] uppercase tracking-wider text-alis-slate border-b border-alis-border">
+                    <tr>
+                      <th class="py-1.5 px-2.5 font-bold">Luna</th>
+                      <th class="py-1.5 px-2.5 font-bold">Puente</th>
+                      <th class="py-1.5 px-2.5 font-bold">Varilla</th>
+                      <th class="py-1.5 px-2.5 font-bold">Peso</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-alis-border">
+                    <tr>
+                      <td id="qv-spec-lens" class="py-2 px-2.5 font-extrabold text-alis-charcoal"></td>
+                      <td id="qv-spec-bridge" class="py-2 px-2.5 font-extrabold text-alis-charcoal"></td>
+                      <td id="qv-spec-temple" class="py-2 px-2.5 font-extrabold text-alis-charcoal"></td>
+                      <td id="qv-spec-weight" class="py-2 px-2.5 font-bold text-alis-dark"></td>
+                    </tr>
+                    <tr class="bg-alis-surface/60">
+                      <td colspan="4" class="py-1.5 px-2.5 text-[11px] text-alis-muted">
+                        <strong class="text-alis-charcoal">Material:</strong> <span id="qv-spec-material"></span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón Paso 1: Ir a elegir lunas / agregar al pedido -->
+          <div class="pt-2">
+            <button 
+              type="button" 
+              id="qv-next-lens-btn" 
+              class="w-full py-3 bg-alis-coral hover:bg-alis-coralHover text-white text-xs sm:text-sm font-bold rounded-md transition-colors flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+              <span>Agregar al Pedido</span>
+            </button>
+            <span class="block text-center text-[10px] text-alis-muted mt-2">
+              Personalizable con lunas • Incluye estuche y paño
+            </span>
+          </div>
+        </div>
+
+        <!-- PASO 2: Personalización de Lunas (aparece al pulsar Pedir / Agregar al Pedido) -->
+        <div id="qv-step-lenses" class="hidden flex-col justify-between gap-4 h-full">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-alis-border">
+              <button 
+                type="button" 
+                id="qv-back-details-btn"
+                class="text-xs font-bold text-alis-dark hover:text-alis-teal flex items-center gap-1 transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span>Volver al detalle</span>
+              </button>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-alis-teal bg-alis-tealLight px-2 py-0.5 rounded">
+                Paso 2 de 2
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-alis-charcoal font-heading">
+                ¿Deseas personalizar tus lunas?
+              </h3>
+              <p class="text-xs text-alis-muted mt-0.5">
+                Montura: <strong id="qv-lens-summary-frame" class="text-alis-charcoal"></strong> (<span id="qv-lens-summary-color"></span>)
+              </p>
+            </div>
+
+            <!-- Opciones compactas de lunas -->
+            <div id="qv-lens-options" class="space-y-2">
+              {LENS_OPTIONS.map((lens, idx) => (
+                <button
+                  type="button"
+                  class={`qv-lens-btn w-full text-left p-3 rounded-md border transition-colors flex items-center justify-between gap-3 ${
+                    idx === 0
+                      ? 'border-alis-dark bg-alis-pastelLight/40 ring-1 ring-alis-dark'
+                      : 'border-alis-border bg-white hover:border-alis-teal'
+                  }`}
+                  data-lens-id={lens.id}
+                  data-lens-name={lens.shortLabel}
+                  data-lens-price={lens.price}
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs sm:text-sm font-bold text-alis-charcoal">{lens.name}</span>
+                      {lens.badge && (
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-alis-coral text-white uppercase tracking-wider">
+                          {lens.badge}
+                        </span>
+                      )}
+                    </div>
+                    <span class="block text-[11px] text-alis-muted mt-0.5 leading-snug">
+                      {lens.description}
+                    </span>
+                  </div>
+                  <span class={`text-xs font-extrabold shrink-0 ${lens.price === 0 ? 'text-alis-muted' : 'text-alis-teal'}`}>
+                    {lens.price === 0 ? 'Incluido' : `+ S/ ${lens.price}`}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Resumen de precio y confirmación -->
+          <div class="pt-3 border-t border-alis-border space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs font-bold text-alis-muted">Total estimado:</span>
+              <span id="qv-lens-total-price" class="text-xl font-black text-alis-charcoal font-heading"></span>
+            </div>
+            <button 
+              type="button" 
+              id="qv-add-btn" 
+              class="w-full py-3 bg-alis-coral hover:bg-alis-coralHover text-white text-xs sm:text-sm font-bold rounded-md transition-colors flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Confirmar y Agregar al Pedido</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

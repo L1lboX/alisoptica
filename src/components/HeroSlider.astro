@@ -1,0 +1,52 @@
+---
+// HeroSlider.astro - Imagen editorial de boutique óptica (sin apariencia médica)
+---
+
+<section class="relative overflow-hidden bg-alis-surface border-b border-alis-border">
+  <div class="relative w-full min-h-[340px] sm:min-h-[400px] flex items-center">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/images/banners/hero-optica.jpg" 
+        alt="Alis Ópticas Chiclayo - Monturas y lentes de sol" 
+        class="w-full h-full object-cover object-center brightness-[0.88]"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-alis-charcoal/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full text-white">
+      <div class="max-w-lg">
+        <span class="inline-block px-2.5 py-1 rounded bg-alis-teal text-[11px] font-bold uppercase tracking-widest text-white mb-3">
+          Alis Ópticas • Chiclayo
+        </span>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight font-heading leading-tight mb-3 text-white">
+          Los lentes de nuestro Live, listos para tu medida.
+        </h1>
+
+        <p class="text-xs sm:text-sm text-gray-100 mb-6 leading-relaxed">
+          Elige tu montura favorita, personaliza el tipo de luna (antirreflejo, filtro azul o fotocromática) y confirma tu pedido por WhatsApp.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a 
+            href="#catalogo" 
+            class="px-5 py-2.5 rounded-md bg-alis-coral hover:bg-alis-coralHover text-white font-bold text-xs sm:text-sm transition-colors flex items-center gap-2"
+          >
+            <span>Ver Catálogo</span>
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </a>
+
+          <a 
+            href="#medida" 
+            class="px-5 py-2.5 rounded-md bg-white hover:bg-alis-surface text-alis-dark font-bold text-xs sm:text-sm transition-colors"
+          >
+            Agendar Medida
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Alis Ópticas Chiclayo | Monturas Oftálmicas, Lentes de Sol y Toma de Medida",
+  description = "Centro óptico en Elías Aguirre 280, Chiclayo. Monturas graduables económicas y de tendencia, combos montura + lunas desde S/ 99 y examen visual computarizado gratuito."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/logoOptica.jpg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#3B556B" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/logoOptica.jpg" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Alis Ópticas Chiclayo" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-white text-alis-charcoal antialiased selection:bg-alis-pastel/30 selection:text-alis-dark min-h-screen flex flex-col">
+    <slot />
+
+    <script>
+      import { initApp } from '../scripts/app';
+      document.addEventListener('DOMContentLoaded', () => {
+        initApp();
+      });
+    </script>
+  </body>
+</html>
